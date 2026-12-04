@@ -171,10 +171,8 @@ export default function Domains() {
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    <motion.div variants={fadeUp} className="hidden md:flex items-center justify-between text-[0.65rem] tracking-[0.2em] uppercase text-gray-500 font-mono mb-4">
+                    <motion.div variants={fadeUp} className="hidden md:flex items-center justify-start text-[0.65rem] tracking-[0.2em] uppercase text-gray-500 font-mono mb-4">
                         <div className="text-left leading-relaxed">Ethical Hacker · Cisco Networking Academy<br/><span style={{ color: 'var(--color-crimson)' }}>Top 20% TryHackMe</span></div>
-                        <div className="text-center text-[0.75rem]" style={{ color: 'var(--color-crimson)' }}>{'// EXPERTISE DOMAINS'}</div>
-                        <div className="text-right leading-relaxed"></div>
                     </motion.div>
                     
                     <motion.h2

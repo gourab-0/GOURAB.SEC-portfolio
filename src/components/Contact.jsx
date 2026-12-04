@@ -117,19 +117,6 @@ export default function Contact() {
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    <motion.p
-                        variants={fadeUp}
-                        style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.8rem',
-                            color: 'var(--color-crimson)',
-                            letterSpacing: '0.2em',
-                            marginBottom: '1rem',
-                            fontWeight: 600,
-                        }}
-                    >
-                        {'// GET IN TOUCH'}
-                    </motion.p>
                     <motion.h2
                         variants={fadeUp}
                         style={{

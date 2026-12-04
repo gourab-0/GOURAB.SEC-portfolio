@@ -72,18 +72,6 @@ export default function App() {
                   whileInView="visible"
                   viewport={{ once: true }}
               >
-                  <motion.p
-                      variants={fadeUp}
-                      style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.8rem',
-                          color: 'var(--color-crimson)',
-                          letterSpacing: '0.15em',
-                          marginBottom: '0.5rem',
-                      }}
-                  >
-                      {'// SYSTEM OPERATIONS'}
-                  </motion.p>
                   <motion.h3
                       variants={fadeUp}
                       style={{

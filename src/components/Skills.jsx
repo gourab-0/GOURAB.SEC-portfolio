@@ -665,18 +665,6 @@ export default function Skills() {
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    <motion.p
-                        variants={fadeUp}
-                        style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.8rem',
-                            color: 'var(--color-crimson)',
-                            letterSpacing: '0.15em',
-                            marginBottom: '0.5rem',
-                        }}
-                    >
-                        {'// SKILL SET'}
-                    </motion.p>
                     <motion.h2
                         variants={fadeUp}
                         style={{
@@ -763,19 +751,6 @@ export default function Skills() {
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    <motion.div variants={fadeUp} className="flex items-center gap-4 mb-6">
-                        <div style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.75rem',
-                            letterSpacing: '0.15em',
-                            color: '#c3173e',
-                            textTransform: 'uppercase',
-                            whiteSpace: 'nowrap',
-                            fontWeight: 700,
-                        }}>{'// CREDENTIALS & CERTIFICATIONS'}</div>
-                        <div style={{ flex: 1, height: 1, background: 'linear-gradient(to right, rgba(195,23,62,0.4), transparent)' }} />
-                    </motion.div>
-
                     {/* Filter Tabs */}
                     <motion.div
                         role="group"

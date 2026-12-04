@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeUp, staggerContainer } from '../motion/motionVariants';
 import SectionReveal from './SectionReveal';
@@ -73,7 +73,7 @@ const projects = [
 
 const categories = ['ALL', 'FULL-STACK', 'SECURITY'];
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, onExpand }) {
     return (
         <motion.div
             className="project-carousel-item project-card"
@@ -259,41 +259,135 @@ function ProjectCard({ project }) {
                 </div>
 
                 {/* Description */}
-                <p style={{
+                <p className="project-card-description" style={{
                     fontFamily: 'var(--font-body)',
                     fontSize: '14px',
                     lineHeight: 1.65,
                     color: '#cbd5e1',
                     margin: 0,
-                    flex: 1,
                 }}>
                     {project.description}
                 </p>
 
                 {/* Tech tags */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: 'auto' }}>
-                    {project.tech.map((t, i) => (
-                        <span key={i} style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.65rem',
-                            color: project.color,
-                            padding: '3px 9px',
-                            background: `${project.color}0f`,
-                            border: `1px solid ${project.color}28`,
-                            borderRadius: '4px',
-                            letterSpacing: '0.04em',
-                        }}>
-                            {t}
-                        </span>
-                    ))}
-                </div>
+                {project.tech.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                        {project.tech.map((t, i) => (
+                            <span key={i} style={{
+                                fontFamily: 'var(--font-mono)',
+                                fontSize: '0.65rem',
+                                color: project.color,
+                                padding: '3px 9px',
+                                background: `${project.color}0f`,
+                                border: `1px solid ${project.color}28`,
+                                borderRadius: '4px',
+                                letterSpacing: '0.04em',
+                            }}>
+                                {t}
+                            </span>
+                        ))}
+                    </div>
+                )}
+
+                <button
+                    type="button"
+                    className="project-expand-button"
+                    aria-haspopup="dialog"
+                    onClick={() => onExpand(project)}
+                >
+                    <span>View full details</span>
+                    <span aria-hidden="true">↗</span>
+                </button>
             </div>
         </motion.div>
     );
 }
 
+function ProjectDetailsDialog({ project, onClose }) {
+    const dialogRef = useRef(null);
+
+    useEffect(() => {
+        if (project && dialogRef.current && !dialogRef.current.open) {
+            dialogRef.current.showModal();
+        }
+    }, [project]);
+
+    return (
+        <dialog
+            ref={dialogRef}
+            className="project-details-dialog"
+            aria-labelledby="project-details-title"
+            aria-describedby="project-details-description"
+            onClose={onClose}
+            onClick={(event) => {
+                if (event.target !== dialogRef.current) return;
+                const bounds = dialogRef.current.getBoundingClientRect();
+                const clickedInside = event.clientX >= bounds.left && event.clientX <= bounds.right
+                    && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+                if (!clickedInside) dialogRef.current.close();
+            }}
+        >
+            {project && (
+                <>
+                    <div className="project-details-header">
+                        <div className="project-details-badges">
+                            <span>{project.status}</span>
+                            <span>{project.category}</span>
+                        </div>
+                        <button
+                            type="button"
+                            className="project-details-close"
+                            aria-label={`Close ${project.title} details`}
+                            autoFocus
+                            onClick={() => dialogRef.current?.close()}
+                        >
+                            ×
+                        </button>
+                    </div>
+
+                    {project.image && (
+                        <div className="project-details-image">
+                            <img src={project.image} alt={`${project.title} project`} />
+                        </div>
+                    )}
+
+                    <h2 id="project-details-title">{project.title}</h2>
+                    <p id="project-details-description">{project.description}</p>
+
+                    {project.tech.length > 0 && (
+                        <div className="project-details-tags" aria-label="Technologies">
+                            {project.tech.map((tag) => <span key={tag}>{tag}</span>)}
+                        </div>
+                    )}
+
+                    {(project.github || project.live || project.live2) && (
+                        <div className="project-details-links">
+                            {project.github && (
+                                <a href={project.github} target="_blank" rel="noopener noreferrer">
+                                    <FaGithub aria-hidden="true" /> GitHub repository
+                                </a>
+                            )}
+                            {project.live && (
+                                <a href={project.live} target="_blank" rel="noopener noreferrer">
+                                    <FaExternalLinkAlt aria-hidden="true" /> Live project
+                                </a>
+                            )}
+                            {project.live2 && (
+                                <a href={project.live2} target="_blank" rel="noopener noreferrer">
+                                    <FaExternalLinkAlt aria-hidden="true" /> Alternate site
+                                </a>
+                            )}
+                        </div>
+                    )}
+                </>
+            )}
+        </dialog>
+    );
+}
+
 export default function Projects() {
     const [activeTab, setActiveTab] = useState('ALL');
+    const [expandedProject, setExpandedProject] = useState(null);
 
     const filteredProjects = projects.filter(p =>
         activeTab === 'ALL' ? true : p.category === activeTab
@@ -311,18 +405,6 @@ export default function Projects() {
                     whileInView="visible"
                     viewport={{ once: true }}
                 >
-                    <motion.p
-                        variants={fadeUp}
-                        style={{
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '0.8rem',
-                            color: 'var(--color-crimson)',
-                            letterSpacing: '0.15em',
-                            marginBottom: '0.5rem',
-                        }}
-                    >
-                        {'// PORTFOLIO'}
-                    </motion.p>
                     <motion.h2
                         variants={fadeUp}
                         style={{
@@ -379,12 +461,14 @@ export default function Projects() {
                     <div className="project-carousel" role="region" aria-label="Featured projects" tabIndex={0}>
                         <AnimatePresence>
                             {filteredProjects.map((project) => (
-                                <ProjectCard key={project.id} project={project} />
+                                <ProjectCard key={project.id} project={project} onExpand={setExpandedProject} />
                             ))}
                         </AnimatePresence>
                     </div>
                     <p className="carousel-hint">Swipe or scroll to browse projects →</p>
                 </motion.div>
+
+                <ProjectDetailsDialog project={expandedProject} onClose={() => setExpandedProject(null)} />
 
                 {/* Research Paper Standalone Card */}
                 <motion.div

@@ -100,9 +100,6 @@ export default function About() {
 
                     {/* Center title block */}
                     <div style={{ display: 'inline-block' }}>
-                        <div style={{ ...MONO, fontSize: '0.72rem', color: CRIMSON, letterSpacing: '0.25em', marginBottom: '0.6rem', opacity: 0.8 }}>
-                            &mdash;&mdash; // ABOUT ME &mdash;&mdash;
-                        </div>
                         <h2 style={{ ...DISP, fontSize: 'clamp(2.4rem, 5vw, 3.6rem)', fontWeight: 800, lineHeight: 1, margin: '0 0 0.8rem' }}>
                             <span style={{ color: '#f0f0ff' }}>Who </span>
                             <span style={{ color: CRIMSON }}>I Am</span>
