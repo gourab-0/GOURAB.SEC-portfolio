@@ -11,7 +11,7 @@
 [![Webpack 5](https://img.shields.io/badge/Webpack-5-8DD6F9?style=for-the-badge&logo=webpack&logoColor=black)](https://webpack.js.org/)
 [![Formspree](https://img.shields.io/badge/Contact-Formspree-E84A5F?style=for-the-badge)](https://formspree.io/)
 
-[Explore the repository](https://github.com/gourab-0/GOURAB.SEC-portfolio) · [Contact Gourab](mailto:gourabghosh828@gmail.com)
+[Explore the repository](https://github.com/gourab-0/GOURAB.SEC-portfolio) · [Contact Gourab](mailto:gourabghosh0304@gmail.com)
 
 </div>
 
@@ -86,7 +86,7 @@ webpack.config.js    Development server and production build config
 
 <div align="center">
 
-[GitHub](https://github.com/gourab-0) · [LinkedIn](https://linkedin.com/in/gourabghosh-zecuron) · [Email](mailto:gourabghosh828@gmail.com)
+[GitHub](https://github.com/gourab-0) · [LinkedIn](https://linkedin.com/in/gourabghosh-zecuron) · [Email](mailto:gourabghosh0304@gmail.com)
 
 **Made by Gourab Ghosh**
 

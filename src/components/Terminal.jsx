@@ -8,7 +8,7 @@ const commands = {
         output: [
             'Available commands:',
             '  whoami          — Who am I?',
-            '  zecuron         — About the Zecuron platform',
+            '  zecuron         — About the Zecuron project',
             '  research        — Published paper',
             '  certifications  — My certifications',
             '  socials         — Social links',
@@ -21,7 +21,7 @@ const commands = {
             '┌──────────────────────────────────────────────┐',
             '│  GOURAB GHOSH                                │',
             '│  SOC Analyst · Cybersecurity & Full-Stack    │',
-            '│  Building Zecuron — Personal Security Platform     │',
+            '│  Zecuron — In development                         │',
             '│  B.Sc. CS — Rizvi College, Mumbai            │',
             '│  CGPA: 8.39 (Graduate / Fresher)             │',
             '└──────────────────────────────────────────────┘',
@@ -29,12 +29,7 @@ const commands = {
     },
     zecuron: {
         output: [
-            '[*] Zecuron — Personal Cybersecurity Platform (Mar 2026)',
-            '[+] Platform:  CyberGuardian + ReconXplorer unified',
-            '[+] Stack:     Flask · FastAPI · React · PostgreSQL · Docker',
-            '[+] Live:      https://zecuron.com',
-            '[+] Mirror:    https://zecuron.in',
-            '[âœ“] Status:    Public beta in progress',
+            '[+] A unified security tooling project, in development',
         ],
     },
     research: {
@@ -63,7 +58,7 @@ const commands = {
             '║  GitHub:    github.com/gourab-0                    ║',
             '║  LinkedIn:  linkedin.com/in/gourabghosh-zecuron    ║',
             '║  Instagram: @gourabghosh25_                        ║',
-            '║  Email:     gourabghosh828@gmail.com               ║',
+            '║  Email:     gourabghosh0304@gmail.com              ║',
             '╚════════════════════════════════════════════════════╝',
         ],
     },

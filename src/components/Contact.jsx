@@ -9,7 +9,7 @@ import { ValidationError, useForm } from '@formspree/react';
 const CONTACT_FORM_ID = __CONTACT_FORM_ID__;
 
 const contactInfo = [
-    { icon: FaEnvelope, label: 'Email', value: 'gourabghosh828@gmail.com', href: 'mailto:gourabghosh828@gmail.com' },
+    { icon: FaEnvelope, label: 'Email', value: 'gourabghosh0304@gmail.com', href: 'mailto:gourabghosh0304@gmail.com' },
     { icon: FaPhone, label: 'Phone', value: '+91 98340 15328', href: 'tel:+919834015328' },
     { icon: FaGithub, label: 'GitHub', value: 'github.com/gourab-0', href: 'https://github.com/gourab-0' },
     { icon: FaLinkedin, label: 'LinkedIn', value: 'linkedin.com/in/gourabghosh-zecuron', href: 'https://linkedin.com/in/gourabghosh-zecuron' },
