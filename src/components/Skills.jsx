@@ -40,9 +40,7 @@ const categories = [
             { name: 'Wireshark', icon: SiWireshark, level: 85 },
             { name: 'OWASP ZAP', icon: HiShieldCheck, level: 88 },
             { name: 'Burp Suite', icon: HiShieldCheck, level: 82 },
-            { name: 'SQLMap', icon: FaDatabase, level: 84 },
             { name: 'XSSer', icon: FaBug, level: 80 },
-            { name: 'Nuclei', icon: FaSearch, level: 78 },
             { name: 'Subfinder', icon: HiGlobeAlt, level: 85 },
         ],
     },
@@ -191,7 +189,7 @@ const certifications = [
         year: '2026',
         category: 'HACKATHONS',
         image: '/images/certificates/hackathon-neofuture.jpg',
-        href: 'https://threat-shield-aiphi.vercel.app',
+        href: 'https://threat-shield-ai-phi.vercel.app',
     },
     {
         id: 'gcp-prompt',

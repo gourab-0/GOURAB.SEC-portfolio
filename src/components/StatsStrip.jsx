@@ -21,8 +21,8 @@ const stats = [
     },
     {
         value: 'Mar 2026',
-        label: 'Building Zecuron',
-        sub: 'Making security more accessible',
+        label: 'Zecuron',
+        sub: 'A unified security tooling project, in development',
     },
 ];
 

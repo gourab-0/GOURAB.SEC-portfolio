@@ -65,7 +65,7 @@ const ICON_LINKS = [
 export default function Hero() {
     const reduced = usePrefersReducedMotion();
     const typed = useTypewriter(
-        ['SOC Analyst', 'Cybersecurity Engineer', 'Full-Stack Developer', 'Penetration Tester', 'Security Researcher'],
+        ['SOC Analyst', 'Cybersecurity Analyst & Full-Stack Developer', 'Full-Stack Developer', 'Penetration Tester', 'Security Researcher'],
         70, 2000, !reduced
     );
     return (

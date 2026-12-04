@@ -8,14 +8,12 @@ const projects = [
   {
     id: 1,
     title: 'Zecuron',
-    description: "The platform I'm building to unify the four tools shown next to it (CyberGuardian, ReconXplorer, Secure Login System, and ThreatShieldAI) into a cohesive security management ecosystem.",
-    tech: ['Flask', 'FastAPI', 'React', 'PostgreSQL', 'Docker'],
+    description: 'A unified security tooling project, in development.',
+    tech: [],
     color: 'var(--color-crimson)',
     image: '/images/projects/zecuron-logo.png',
     github: null,
-    live: 'https://zecuron.com',
-    live2: 'https://zecuron.in',
-    category: 'FULL-STACK',
+    category: 'SECURITY',
     status: 'IN DEVELOPMENT',
     featured: true
   },
@@ -27,7 +25,7 @@ const projects = [
     color: 'var(--color-crimson)',
     image: '/images/projects/threatshieldai-logo.png',
     github: 'https://github.com/gourab-0/ThreatShield-AI',
-    live: 'https://threat-shield-aiphi.vercel.app',
+    live: 'https://threat-shield-ai-phi.vercel.app',
     category: 'FULL-STACK',
     status: 'LIVE',
     featured: false
@@ -35,8 +33,8 @@ const projects = [
   {
     id: 3,
     title: 'ReconXplorer',
-    description: 'Full-stack OSINT dashboard integrating Nmap, Subfinder, WhatWeb, Nuclei, SQLMap. Real-time scan pipelines with database logging and Docker deployment. Network traffic analysis with CVE pattern mapping.',
-    tech: ['FastAPI', 'Next.js', 'Docker', 'Nmap', 'Nuclei'],
+    description: 'Recon and OSINT platform that orchestrates Nmap, WhatWeb, Subfinder, theHarvester and WHOIS/DNS lookups, adds passive recon (Shodan, SecurityTrails) and threat-intel enrichment, and combines the signals into a weighted risk score with AI-written explanations (Gemini, OpenRouter, Ollama). FastAPI backend, Next.js admin panel, JWT auth with email OTP, Docker Compose.',
+    tech: ['FastAPI', 'Next.js', 'PostgreSQL', 'Docker', 'Nmap'],
     color: 'var(--color-crimson)',
     image: '/images/projects/reconxplorer-logo.png',
     github: 'https://github.com/gourab-0/ReconXplorer',
@@ -48,8 +46,8 @@ const projects = [
   {
     id: 4,
     title: 'CyberGuardian',
-    description: 'Modular vulnerability scanner detecting SQLi, XSS, and HTTP misconfigurations across OWASP Top 10. 4-component scanning architecture with structured report generation and severity tagging.',
-    tech: ['Python', 'Flask', 'SQLite', 'ReportLab'],
+    description: 'Security analysis platform: WHOIS/DNS (SPF, DKIM, DMARC) checks, SSL audit, port checks, XSS/SQLi/CSRF/SSRF/XXE/security-header analyzers, OWASP ZAP/Wapiti/Nikto wrappers, and a 12-feature Random Forest phishing-URL classifier. Flask + React, JWT + bcrypt auth.',
+    tech: ['Python', 'Flask', 'React', 'SQLite', 'scikit-learn'],
     color: 'var(--color-crimson)',
     image: '/images/projects/cyberguardian-logo.png',
     github: 'https://github.com/gourab-0/CYBERGUARDIAN',

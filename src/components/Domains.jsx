@@ -12,7 +12,7 @@ const domains = [
         icon: FaBug,
         tagline: 'Simulate. Exploit. Expose.',
         desc: 'Proactively identifying vulnerabilities by simulating advanced cyber attacks before malicious actors can exploit them.',
-        tools: ['Burp Suite', 'Metasploit', 'SQLMap', 'Nmap', 'Nuclei'],
+        tools: ['Burp Suite', 'Metasploit', 'Nmap'],
         focus: [
             'Web Application Penetration Testing',
             'Vulnerability Scanning & Assessment',
@@ -207,7 +207,7 @@ export default function Domains() {
                         className="hidden xl:flex flex-col gap-10 font-mono text-sm"
                     >
                         {/* 
-                          Awaiting real data from user (e.g. Zecuron products shipped, 
+                          Awaiting real data from user (e.g. project milestones,
                           hackathons, certs, GitHub commits, etc.)
                         */}
                     </motion.div>
@@ -406,7 +406,7 @@ export default function Domains() {
 
                 {/* Footer bar */}
                 <div className="hidden xl:flex mt-16 items-center justify-between font-mono text-[0.65rem] tracking-[0.2em] text-gray-500 uppercase">
-                    <div>ZECURON<br/><span className="text-[0.55rem] text-gray-600 tracking-widest">Where Security Meets Intelligence</span></div>
+                    <div>ZECURON<br/><span className="text-[0.55rem] text-gray-600 tracking-widest">A unified security tooling project, in development</span></div>
                     <div className="flex items-center gap-4">
                         <div>Building A Safer Tomorrow</div>
                         <div className="w-12 h-[1px] bg-red-500/50"></div>
