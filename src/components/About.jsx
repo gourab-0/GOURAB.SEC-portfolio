@@ -12,7 +12,7 @@ const stats = [
 ];
 
 const timeline = [
-    { date: 'Sep 2026 – Present', color: '#c3173e', title: 'Website Development Intern', sub: 'Property Spot Homes (On-site · Mumbai)' },
+    { date: 'Sep 2026 – Dec 2026', color: '#c3173e', title: 'Website Development Intern', sub: 'Property Spot Homes (On-site · Mumbai)' },
     { date: 'Mar 2026',           color: '#ff6b7a', title: 'Zecuron',                    sub: 'A unified security tooling project, in development' },
     { date: 'Dec 2025',           color: '#c3173e', title: 'Published Research Paper',    sub: 'Behavioral Login Systems (IJSR · SJIF 8.88)' },
 ];

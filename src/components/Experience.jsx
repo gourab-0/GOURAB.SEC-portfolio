@@ -9,12 +9,12 @@ const ACCENT_BRIGHT = '#ff6b7a';
 
 const timeline = [
     {
-        date: 'Sep 2026 – Present',
+        date: 'Sep 2026 – Dec 2026',
         type: 'INTERNSHIP',
         icon: FaBriefcase,
         title: 'Website Development Intern',
         org: 'Property Spot Homes Pvt Ltd (On-site · Mumbai)',
-        desc: "Designing and developing the company's real-estate website end to end: responsive, user-friendly pages, feature implementation, testing and bug fixing, and technical documentation. Working on-site with the company's management team. The site is in development, with launch scheduled for December 2026.",
+        desc: "Designed and developed the company's real-estate website end to end: responsive, user-friendly pages, feature implementation, testing and bug fixing, and technical documentation. Worked on-site with the company's management team. The site was in development, with launch scheduled for December 2026.",
         tags: ['Next.js', 'PostgreSQL', 'Cloudflare R2', 'Tailwind CSS'],
         link: null,
         color: ACCENT,
