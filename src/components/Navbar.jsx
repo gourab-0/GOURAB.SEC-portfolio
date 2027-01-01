@@ -16,6 +16,8 @@ const navLinks = [
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [active, setActive] = useState('#hero');
+    const [hovered, setHovered] = useState(null);
+    const [focused, setFocused] = useState(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -37,6 +39,7 @@ export default function Navbar() {
         setActive(href);
     };
 
+    const indicatorTarget = hovered ?? focused ?? active;
     const expanded = true;
 
     return (
@@ -96,6 +99,10 @@ export default function Navbar() {
                                 exit={{ opacity: 0, x: 20 }}
                                 transition={{ duration: 0.2 }}
                                 className="portfolio-nav-links hidden xl:flex items-center gap-1"
+                                onMouseLeave={() => setHovered(null)}
+                                onBlur={(event) => {
+                                    if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null);
+                                }}
                                 style={{ flexShrink: 0 }}
                             >
                                 {navLinks.map((link) => (
@@ -103,21 +110,24 @@ export default function Navbar() {
                                         key={link.href}
                                         href={link.href}
                                         onClick={() => handleClick(link.href)}
+                                        onMouseEnter={() => setHovered(link.href)}
+                                        onFocus={() => setFocused(link.href)}
                                         className="portfolio-nav-link"
                                         aria-label={link.label}
                                         aria-current={active === link.href ? 'page' : undefined}
+                                        title={link.label}
                                         style={{
                                             position: 'relative',
                                             fontFamily: 'var(--font-mono)',
                                             fontSize: '0.75rem',
                                             letterSpacing: '0.06em',
-                                            color: active === link.href ? 'var(--color-cyber-cyan)' : 'var(--color-cyber-text-dim)',
+                                            color: indicatorTarget === link.href ? 'var(--color-cyber-cyan)' : 'var(--color-cyber-text-dim)',
                                             textDecoration: 'none',
                                             borderRadius: '8px',
                                             whiteSpace: 'nowrap',
                                         }}
                                     >
-                                        {active === link.href && (
+                                        {indicatorTarget === link.href && (
                                             <motion.div
                                                 layoutId="di-active"
                                                 style={{
@@ -133,7 +143,7 @@ export default function Navbar() {
                                         <span className="portfolio-nav-link-icon" style={{ position: 'relative', zIndex: 1 }}>
                                             <link.icon size={15} aria-hidden="true" />
                                         </span>
-                                        <span className="portfolio-nav-link-label">{link.label}</span>
+                                        <span className="portfolio-nav-link-label" style={{ position: 'relative', zIndex: 1 }}>{link.label}</span>
                                     </a>
                                 ))}
                             </motion.div>
@@ -156,6 +166,7 @@ export default function Navbar() {
                                         onClick={() => handleClick('#contact')}
                                         className="portfolio-nav-cta"
                                         aria-label="Hire me"
+                                        title="Hire me"
                                         style={{
                                             fontFamily: 'var(--font-mono)',
                                             fontSize: '0.7rem',
