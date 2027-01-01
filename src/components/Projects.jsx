@@ -38,9 +38,9 @@ const projects = [
     color: 'var(--color-crimson)',
     image: '/images/projects/reconxplorer-logo.png',
     github: 'https://github.com/gourab-0/ReconXplorer',
-    live: null,
+    live: 'https://recon-xplorer-delta.vercel.app/',
     category: 'SECURITY',
-    status: 'GITHUB',
+    status: 'LIVE',
     featured: false
   },
   {
