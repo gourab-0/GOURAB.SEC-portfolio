@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
-import { FaShieldAlt } from 'react-icons/fa';
+import { FaShieldAlt, FaHome, FaUser, FaBriefcase, FaTools, FaFolderOpen, FaTerminal, FaPaperPlane } from 'react-icons/fa';
 
 const navLinks = [
-    { label: 'Home', href: '#hero' },
-    { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Domains', href: '#domains' },
-    { label: 'Terminal', href: '#system-ops' },
+    { label: 'Home', href: '#hero', icon: FaHome },
+    { label: 'About', href: '#about', icon: FaUser },
+    { label: 'Experience', href: '#experience', icon: FaBriefcase },
+    { label: 'Skills', href: '#skills', icon: FaTools },
+    { label: 'Projects', href: '#projects', icon: FaFolderOpen },
+    { label: 'Domains', href: '#domains', icon: FaShieldAlt },
+    { label: 'Terminal', href: '#system-ops', icon: FaTerminal },
 ];
 
 export default function Navbar() {
@@ -95,7 +95,7 @@ export default function Navbar() {
                                 animate={{ opacity: 1, x: 0 }}
                                 exit={{ opacity: 0, x: 20 }}
                                 transition={{ duration: 0.2 }}
-                                className="hidden xl:flex items-center gap-1"
+                                className="portfolio-nav-links hidden xl:flex items-center gap-1"
                                 style={{ flexShrink: 0 }}
                             >
                                 {navLinks.map((link) => (
@@ -103,16 +103,18 @@ export default function Navbar() {
                                         key={link.href}
                                         href={link.href}
                                         onClick={() => handleClick(link.href)}
+                                        className="portfolio-nav-link"
+                                        aria-label={link.label}
+                                        aria-current={active === link.href ? 'page' : undefined}
+                                        title={link.label}
                                         style={{
                                             position: 'relative',
-                                            padding: '5px 10px',
                                             fontFamily: 'var(--font-mono)',
                                             fontSize: '0.75rem',
                                             letterSpacing: '0.06em',
                                             color: active === link.href ? 'var(--color-cyber-cyan)' : 'var(--color-cyber-text-dim)',
                                             textDecoration: 'none',
                                             borderRadius: '8px',
-                                            transition: 'color 0.2s',
                                             whiteSpace: 'nowrap',
                                         }}
                                     >
@@ -129,7 +131,10 @@ export default function Navbar() {
                                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                             />
                                         )}
-                                        <span style={{ position: 'relative', zIndex: 1 }}>{link.label}</span>
+                                        <span className="portfolio-nav-link-icon" style={{ position: 'relative', zIndex: 1 }}>
+                                            <link.icon size={15} aria-hidden="true" />
+                                        </span>
+                                        <span className="portfolio-nav-link-label" style={{ position: 'relative', zIndex: 1 }}>{link.label}</span>
                                     </a>
                                 ))}
                             </motion.div>
@@ -147,31 +152,28 @@ export default function Navbar() {
                                     exit={{ opacity: 0, scale: 0.85 }}
                                     transition={{ duration: 0.2 }}
                                 >
-                                    {/* HIRE ME — visible only when expanded */}
                                     <a
                                         href="#contact"
                                         onClick={() => handleClick('#contact')}
+                                        className="portfolio-nav-cta"
+                                        aria-label="Hire me"
+                                        title="Hire me"
                                         style={{
                                             fontFamily: 'var(--font-mono)',
                                             fontSize: '0.7rem',
                                             fontWeight: 700,
-                                            letterSpacing: '0.1em',
                                             color: '#fff',
                                             background: 'var(--color-crimson)',
                                             border: 'none',
                                             borderRadius: '6px',
-                                            padding: '0.4rem 1rem',
-                                            whiteSpace: 'nowrap',
                                             textDecoration: 'none',
-                                            display: 'inline-flex',
-                                            alignItems: 'center',
                                             boxShadow: '0 0 14px rgba(195,23,62,0.35)',
-                                            transition: 'box-shadow 0.2s',
                                         }}
                                         onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 22px rgba(195,23,62,0.6)'}
                                         onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 14px rgba(195,23,62,0.35)'}
                                     >
-                                        HIRE ME
+                                        <FaPaperPlane size={14} aria-hidden="true" />
+                                        <span className="portfolio-nav-cta-label">HIRE ME</span>
                                     </a>
                                 </motion.div>
                             )}
