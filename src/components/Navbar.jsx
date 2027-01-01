@@ -106,7 +106,6 @@ export default function Navbar() {
                                         className="portfolio-nav-link"
                                         aria-label={link.label}
                                         aria-current={active === link.href ? 'page' : undefined}
-                                        title={link.label}
                                         style={{
                                             position: 'relative',
                                             fontFamily: 'var(--font-mono)',
@@ -134,7 +133,7 @@ export default function Navbar() {
                                         <span className="portfolio-nav-link-icon" style={{ position: 'relative', zIndex: 1 }}>
                                             <link.icon size={15} aria-hidden="true" />
                                         </span>
-                                        <span className="portfolio-nav-link-label" style={{ position: 'relative', zIndex: 1 }}>{link.label}</span>
+                                        <span className="portfolio-nav-link-label">{link.label}</span>
                                     </a>
                                 ))}
                             </motion.div>
@@ -157,7 +156,6 @@ export default function Navbar() {
                                         onClick={() => handleClick('#contact')}
                                         className="portfolio-nav-cta"
                                         aria-label="Hire me"
-                                        title="Hire me"
                                         style={{
                                             fontFamily: 'var(--font-mono)',
                                             fontSize: '0.7rem',

@@ -195,26 +195,39 @@ body::-webkit-scrollbar-track,
   height: 36px;
   padding: 0 10px;
   gap: 8px;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
   box-sizing: border-box;
-  transition: width 220ms ease, flex-basis 220ms ease, color 180ms ease, background-color 180ms ease;
+  transition: color 180ms ease, background-color 180ms ease;
 }
-.portfolio-nav-link:hover,
-.portfolio-nav-link:focus-visible { flex-basis: 126px; width: 126px; justify-content: flex-start; }
 .portfolio-nav-link-label,
 .portfolio-nav-cta-label {
-  max-width: 0;
-  overflow: hidden;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 60;
+  padding: 6px 10px;
+  border: 1px solid rgba(195, 23, 62, 0.32);
+  border-radius: 7px;
+  color: currentColor;
+  background: rgba(10, 10, 18, 0.96);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  pointer-events: none;
   opacity: 0;
-  transition: max-width 180ms ease, opacity 120ms ease;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
 }
 .portfolio-nav-link:hover .portfolio-nav-link-label,
-.portfolio-nav-link:focus-visible .portfolio-nav-link-label { max-width: 82px; opacity: 1; }
-.portfolio-nav-cta { flex-basis: 40px; width: 40px; }
-.portfolio-nav-cta:hover,
-.portfolio-nav-cta:focus-visible { flex-basis: 100px; width: 100px; }
+.portfolio-nav-link:focus-visible .portfolio-nav-link-label,
 .portfolio-nav-cta:hover .portfolio-nav-cta-label,
-.portfolio-nav-cta:focus-visible .portfolio-nav-cta-label { max-width: 64px; opacity: 1; }
+.portfolio-nav-cta:focus-visible .portfolio-nav-cta-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
 
 section[id], main > section[id] {
   scroll-margin-top: 6rem;
